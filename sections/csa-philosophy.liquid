@@ -1,0 +1,229 @@
+{{ 'csa-philosophy.css' | asset_url | stylesheet_tag }}
+<div class="csa-philosophy">
+  <div class="csa-philosophy__content">
+    <div class="csa-philosophy__content__title">
+      {% if section.settings.title != blank %}
+      <h2 class="csa-philosophy__title">{{ section.settings.title }}</h2>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+      <div class="csa-philosophy__description rte">
+        {{ section.settings.description }}
+      </div>
+      {% endif %}
+    </div>
+
+    {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+    <a href="{{ section.settings.button_link }}" class="csa-philosophy__button button" style="color: {{ section.settings.text_color_btn }}; background-color: {{ section.settings.button_color }}">
+      {{ section.settings.button_text }}
+    </a>
+    {% endif %}
+  </div>
+
+  <div class="csa-philosophy__media">
+    {% if section.settings.media_type != blank %}
+      {% case section.settings.media_type %}
+        {% when 'youtube' %}
+          {% if section.settings.video_url != blank %}
+            {% assign video_url = section.settings.video_url | strip %}
+            {% assign video_id = video_url %}
+
+            {% if video_url contains 'watch?v=' %}
+              {% assign video_id = video_url | split: 'watch?v=' | last | split: '&' | first %}
+            {% elsif video_url contains 'youtu.be/' %}
+              {% assign video_id = video_url | split: 'youtu.be/' | last %}
+            {% endif %}
+
+            <div class="csa-philosophy__video-wrapper">
+              <div class="csa-philosophy-video-placeholder">
+                {% render 'icon-play2' %}
+                <img 
+                  src="{{ section.settings.image_placeholder | image_url: width: 1920 }}" 
+                  alt="Video thumbnail"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                >
+              </div>
+              <iframe 
+                src="https://www.youtube.com/embed/{{ video_id }}" 
+                frameborder="0" 
+                allowfullscreen
+              ></iframe>
+            </div>
+          {% endif %}
+
+        {% when 'vimeo' %}
+          {% if section.settings.video_url != blank %}
+            {% assign video_url = section.settings.video_url | strip %}
+            {% assign video_id = video_url %}
+
+            {% if video_url contains 'vimeo.com/' %}
+              {% assign video_id = video_url | split: 'vimeo.com/' | last | split: '/' | last | split: '?' | first %}
+            {% endif %}
+
+            <div class="csa-philosophy__video-wrapper">
+              <div class="csa-philosophy-video-placeholder">
+                {% render 'icon-play2' %}
+                <img 
+                  src="{{ section.settings.image_placeholder | image_url: width: 1920 }}" 
+                  alt="Video thumbnail"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                >
+              </div>
+              <iframe 
+                src="https://player.vimeo.com/video/{{ video_id }}" 
+                frameborder="0" 
+                allow="autoplay; fullscreen; picture-in-picture" 
+                allowfullscreen
+              ></iframe>
+            </div>
+          {% endif %}
+
+        {% when 'embed' %}
+          {% if section.settings.embed_code != blank %}
+            <div class="csa-philosophy__embed-wrapper">
+              {{ section.settings.embed_code }}
+            </div>
+          {% endif %}
+      {% endcase %}
+    {% if section.settings.media_type == 'image' %}
+    <div class="csa-philosophy__media-image">
+      {{ section.settings.image | image_url: width: 2000 | image_tag:
+      loading: 'lazy',
+      sizes: '100vw',
+      widths: '550, 720, 990, 1100, 1500, 2000',
+      class: 'csa-philosophy__image'
+      }}
+    </div>
+    {% endif %}
+    {% endif %}
+  </div>
+  {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+  <a href="{{ section.settings.button_link }}" class="csa-philosophy__button button mobile" style="color: {{ section.settings.text_color_btn }}; background-color: {{ section.settings.button_color }}">
+    {{ section.settings.button_text }}
+  </a>
+  {% endif %}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if(document.querySelector('.csa-philosophy__video-wrapper') !== null) {
+      const videoWrapper = document.querySelector('.csa-philosophy__video-wrapper');
+      const placeholder = document.querySelector('.csa-philosophy-video-placeholder');
+      const iframe = videoWrapper.querySelector('.csa-philosophy__video-wrapper iframe');
+      
+      if (placeholder && iframe) {
+        placeholder.addEventListener('click', function() {
+          placeholder.style.display = 'none';
+          let videoSrc = iframe.src;
+          if (videoSrc.indexOf('?') > -1) {
+            iframe.src = videoSrc + '&autoplay=1';
+          } else {
+            iframe.src = videoSrc + '?autoplay=1';
+          }
+        });
+      }
+    }
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "CSA Philosophy",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "CSA Philosophy"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "text_color_btn",
+      "label": "Text Color Button",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Background Color",
+      "default": "#fff"
+    },
+    
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media Type",
+      "options": [
+        {
+          "value": "youtube",
+          "label": "YouTube"
+        },
+        {
+          "value": "vimeo",
+          "label": "Vimeo"
+        },
+        {
+          "value": "embed",
+          "label": "Embed Code"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ],
+      "default": "youtube"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL",
+      "info": "Enter a YouTube or Vimeo URL"
+    },
+    {
+      "type": "html",
+      "id": "embed_code",
+      "label": "Embed Code",
+      "info": "Paste the full embed code here. For maps, use: <iframe width=\"100%\" frameborder=\"0\" scrolling=\"no\" src=\"https://www.openstreetmap.org/export/embed.html?bbox=YOUR_COORDINATES&layer=mapnik\"></iframe>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_placeholder",
+      "label": "Image Placeholder Video"  
+    }
+  ],
+  "presets": [
+    {
+      "name": "CSA Philosophy",
+      "settings": {
+        "title": "CSA Philosophy",
+        "description": "<p>Discover our unique approach to skincare with CSA Philosophy. We believe in the power of science-backed ingredients working in harmony.</p>"
+      }
+    }
+  ]
+}
+{% endschema %}

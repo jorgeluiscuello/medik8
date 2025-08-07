@@ -1,0 +1,127 @@
+{{ 'from-the-lab.css' | asset_url | stylesheet_tag }}
+
+<div class="from-the-lab">
+  {% if section.settings.title != blank %}
+    <h2 class="from-the-lab__title">{{ section.settings.title }}</h2>
+  {% endif %}
+  {% if section.settings.description != blank %}
+    <p class="from-the-lab__description">{{ section.settings.description }}</p>
+  {% endif %}
+  <div class="from-the-lab__grid" data-mobile-slider>
+    <div class="swiper-wrapper">
+      <div class="from-the-lab__item swiper-slide">
+        <div class="from-the-lab__item-image">
+          <img src="https://cdn.shopify.com/s/files/1/0662/0276/3455/files/Rectangle_155.png?v=1754517954" alt="Quiz | 5 Minutes">
+        </div>
+        <h3 class="from-the-lab__item-title">Quiz | 5 Minutes</h3>
+        <p class="from-the-lab__item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="#" class="from-the-lab__item-link">Take Quiz</a>
+      </div>
+
+      <div class="from-the-lab__item swiper-slide">
+        <div class="from-the-lab__item-image">
+          <img src="https://cdn.shopify.com/s/files/1/0662/0276/3455/files/Rectangle_154.png?v=1754517955" alt="Quiz | 5 Minutes">
+        </div>
+        <h3 class="from-the-lab__item-title">Quiz | 5 Minutes</h3>
+        <p class="from-the-lab__item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="#" class="from-the-lab__item-link">Take Quiz</a>
+      </div>
+
+      <div class="from-the-lab__item swiper-slide">
+        <div class="from-the-lab__item-image">
+          <img src="https://cdn.shopify.com/s/files/1/0662/0276/3455/files/Rectangle_154-1.png?v=1754517954" alt="Quiz | 5 Minutes">
+        </div>
+        <h3 class="from-the-lab__item-title">Quiz | 5 Minutes</h3>
+        <p class="from-the-lab__item-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="#" class="from-the-lab__item-link">Take Quiz</a>
+      </div>
+
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileSliders = document.querySelectorAll('[data-mobile-slider]');
+    let swipers = new Map();
+
+    const initializeSwiper = (element) => {
+      if (window.innerWidth <= 768) {
+        if (!swipers.has(element)) {
+          const swiper = new Swiper(element, {
+            slidesPerView: 1.2,
+            spaceBetween: 20,
+            grabCursor: true,
+            watchOverflow: true,
+            navigation: {
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev'
+            },
+            breakpoints: {
+              320: {
+                slidesPerView: 1.2,
+                spaceBetween: 15
+              },
+              480: {
+                slidesPerView: 1.5,
+                spaceBetween: 20
+              },
+              768: {
+                slidesPerView: 2.2,
+                spaceBetween: 20
+              }
+            }
+          });
+          swipers.set(element, swiper);
+        }
+      } else if (swipers.has(element)) {
+        swipers.get(element).destroy(true, true);
+        swipers.delete(element);
+      }
+    };
+
+    const handleResize = () => {
+      mobileSliders.forEach(initializeSwiper);
+    };
+
+    // Initialize on load
+    handleResize();
+
+    // Re-initialize on resize with debounce
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(handleResize, 250);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "From The Lab",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "From The Lab"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Not sure where to start? Take a quiz"
+    }
+  ],
+ 
+  "presets": [
+    {
+      "name": "From The Lab"
+    }
+  ]
+}
+{% endschema %}

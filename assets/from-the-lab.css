@@ -1,0 +1,192 @@
+.from-the-lab {
+  padding: 80px 21px;
+  overflow: hidden;
+}
+
+.from-the-lab__title {
+  margin: 0 0 0px;
+  color: #000;
+  font-family: "Acta Display";
+  font-size: 38px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-align: center;
+}
+
+.from-the-lab__description {
+  color: #000;
+  text-align: center;
+  font-family: "Ridley Grotesk";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-top: 15px;
+  margin-bottom: 40px;
+}
+
+.from-the-lab__grid {
+  max-width: 1046px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.from-the-lab__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.from-the-lab__item-image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.from-the-lab__item-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.from-the-lab__item-title {
+  color: #777575;
+  text-align: left;
+  font-family: "Ridley Grotesk";
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%; /* 12px */
+  margin: 0 0 6px
+}
+
+.from-the-lab__item-description {
+  margin: 0;
+  color: #000;
+  font-family: "Ridley Grotesk";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.08px;
+}
+
+.from-the-lab__item-link {
+  margin-top: 15px;
+  display: inline-flex;
+  color: #000;
+  font-family: "Ridley Grotesk";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: 6.5%; /* 0.91px */
+  text-underline-offset: 11%; /* 1.54px */
+  text-underline-position: from-font;
+}
+
+.from-the-lab .swiper-button-prev,
+.from-the-lab .swiper-button-next {
+  width: 41px;
+  height: 41px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  aspect-ratio: 1/1;
+  border: 1px solid #000;
+  background: #fff;
+  transform: translateY(-50%);
+  display: none;
+}
+.from-the-lab .swiper-button-next:after,
+.from-the-lab .swiper-button-prev:after {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #000;
+}
+.from-the-lab .swiper-button-next.swiper-button-disabled,
+.from-the-lab .swiper-button-prev.swiper-button-disabled {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media(min-width: 769px) {
+  .from-the-lab .swiper-wrapper {
+    gap: 40px
+  }
+  .from-the-lab .swiper-slide {
+    flex-shrink: initial;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .from-the-lab {
+    padding: 25px 21px;
+  }
+
+  .from-the-lab__title {
+    font-size: 24px;
+    margin-bottom: 6px;
+    line-height: normal;
+  }
+
+  .from-the-lab__description {
+    margin-bottom: 30px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .from-the-lab__grid {
+    display: block;
+    padding: 0;
+    position: relative;
+  }
+
+  .from-the-lab__item {
+    width: 100%;
+    transition: opacity 0.3s ease;
+  }
+
+  .from-the-lab__item-title {
+    font-size: 11px;
+    line-height: 100%;
+  }
+
+  .from-the-lab__item-description {
+    font-size: 14px;
+    line-height: normal;
+    letter-spacing: 0.07px;
+  }
+
+  .from-the-lab__item-link {
+    margin-top: 9px;
+  }
+
+  /* Swiper styles for mobile */
+  .swiper.from-the-lab__grid {
+    overflow: visible;
+    position: relative;
+    margin: 0;
+  }
+
+  .from-the-lab .swiper-wrapper {
+    display: flex;
+    padding: 20px 0;
+  }
+
+  .from-the-lab .swiper-slide {
+    width: auto;
+    height: auto;
+  }
+  .from-the-lab .swiper-button-prev,
+  .from-the-lab .swiper-button-next {
+    display: flex !important;
+  }
+}

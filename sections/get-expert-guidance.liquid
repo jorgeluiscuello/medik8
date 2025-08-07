@@ -1,0 +1,152 @@
+{{ 'get-expert-guidance.css' | asset_url | stylesheet_tag  }}
+<section class="get-expert-guidance" style="background-color: {{ section.settings.background_color }}">
+  <div class="get-expert-guidance__content">
+    {% if section.settings.image != blank or section.settings.video_url != blank %}
+      <div class="get-expert-guidance__content__img">
+      {% case section.settings.media_type %}
+      {% when 'youtube' %}
+        {% if section.settings.video_url != blank %}
+          {% assign video_url = section.settings.video_url | strip %}
+          {% assign video_id = video_url %}
+
+          {% if video_url contains 'watch?v=' %}
+            {% assign video_id = video_url | split: 'watch?v=' | last | split: '&' | first %}
+          {% elsif video_url contains 'youtu.be/' %}
+            {% assign video_id = video_url | split: 'youtu.be/' | last %}
+          {% endif %}
+
+          <div class="get-expert-guidance__video-wrapper">
+            <iframe 
+              src="https://www.youtube.com/embed/{{ video_id }}" 
+              frameborder="0" 
+              allowfullscreen
+            ></iframe>
+          </div>
+        {% endif %}
+
+      {% when 'vimeo' %}
+        {% if section.settings.video_url != blank %}
+          {% assign video_url = section.settings.video_url | strip %}
+          {% assign video_id = video_url %}
+
+          {% if video_url contains 'vimeo.com/' %}
+            {% assign video_id = video_url | split: 'vimeo.com/' | last | split: '/' | last | split: '?' | first %}
+          {% endif %}
+
+          <div class="get-expert-guidance__video-wrapper">
+            <iframe 
+              src="https://player.vimeo.com/video/{{ video_id }}" 
+              frameborder="0" 
+              allow="autoplay; fullscreen; picture-in-picture" 
+              allowfullscreen
+            ></iframe>
+          </div>
+        {% endif %}
+
+      {% when 'image' %}
+        {% if section.settings.image != blank %}
+          <div class="csa-philosophy__image-wrapper">
+            {{ section.settings.image | img_url: 'master' | img_tag: loading: 'lazy', sizes: '100vw', widths: '550, 720, 990, 1100, 1500, 2000', class: 'get-expert-guidance__image' }}
+          </div>
+        {% endif %}
+    {% endcase %}
+    </div>
+    {% endif %}
+    <div class="get-expert-guidance__content__text">
+      {% if section.settings.title != blank %}
+        <h2 class="get-expert-guidance__title">{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <div class="get-expert-guidance__description rte">{{ section.settings.description }}</div>
+      {% endif %}
+      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="get-expert-guidance__button button" style="color: {{ section.settings.button_color }}; background-color: {{ section.settings.button_background_color }}">{{ section.settings.button_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Get Expert Guidance",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#F7F7F7"
+      },
+      {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media Type",
+      "options": [
+        {
+          "value": "youtube",
+          "label": "YouTube"
+        },
+        {
+          "value": "vimeo",
+          "label": "Vimeo"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ],
+        "default": "youtube"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id": "video_url",
+        "label": "Video URL",
+        "info": "Enter a YouTube or Vimeo URL"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Get Expert Guidance"
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label": "Description",
+        "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Text",
+        "default": "CHAT TO AN EXPERT"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button Link"
+      },
+      {
+        "type": "color",
+        "id": "button_color",
+        "label": "Button Color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "button_background_color",
+        "label": "Button Background Color",
+        "default": "#fff"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Get Expert Guidance"
+      }
+    ]
+  }
+{% endschema %}

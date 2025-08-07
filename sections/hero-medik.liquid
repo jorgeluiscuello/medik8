@@ -1,0 +1,219 @@
+{{ 'hero-medik.css' | asset_url | stylesheet_tag }}
+
+<section class="hero" style="background-image: url({{ section.settings.background_image | img_url: 'master' }})">
+  <div class="hero__container">
+    {% if section.settings.title  or section.settings.subheading  != blank %}
+    <div class="hero__content">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+    </div>
+    {% endif %}
+    <div class="hero__content-form">
+      <form action="">
+        <input type="text" placeholder="Skincare for...">
+
+        <div class="hero__content-form__buttons">
+          <span>POPULAR SEARCHES:</span>
+          <button type="button" >OILY SKIN</button>
+          <button type="button">SKINCARE QUIZ</button>
+          <button type="button">CSA ROUTINE</button>
+          <button type="button">LAYERING SKINCARE</button>
+          <button type="button">FINE LINES & WRINKLES</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="hero__cards">
+      <div class="hero__cards__grid">
+        {% for block in section.blocks %}
+          <style>
+            @media (max-width: 768px) {
+              .hero__cards__image__overlay {
+                background-color: {{ block.settings.overlay_color }};
+                opacity: {{ block.settings.overlay_opacity }};
+              }
+            }
+          </style>
+        <a href="" class="hero__cards__item" data-section="{{ block.settings.link }}">
+          <div class="hero__cards__image">
+            <div class="hero__cards__image__overlay"></div>
+            <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+          </div>
+          <div class="hero__cards__text">{{ block.settings.title }}</div>
+        </a>
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Asignar data-id a los shopify-sections
+    const sections = document.querySelectorAll('main [id^="shopify-section-"]');
+    sections.forEach((section, index) => {
+      section.setAttribute('data-id', index + 1);
+    });
+
+    // Manejar clicks en los enlaces
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.hero__cards__item[data-section]');
+      if (link) {
+        e.preventDefault();
+        const sectionId = link.getAttribute('data-section');
+        const targetSection = document.querySelector(`[data-id="${sectionId}"]`);
+
+        if (targetSection) {
+          const headerOffset = 10;
+          const elementPosition = targetSection.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+
+          // Actualizar URL
+          window.history.pushState(null, '', `#section-${sectionId}`);
+        }
+      }
+    });
+
+    // Si hay un hash en la URL al cargar, scrollear a la sección
+    if (window.location.hash) {
+      const sectionId = window.location.hash.replace('#section-', '');
+      const targetSection = document.querySelector(`[data-id="${sectionId}"]`);
+      if (targetSection) {
+        setTimeout(() => {
+          const headerOffset = 10;
+          const elementPosition = targetSection.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }, 100);
+      }
+    }
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Hero Medik Cards",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "The Lab Digest"
+      },
+      {
+        "type": "richtext",
+        "id": "subheading",
+        "label": "Subheading"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "card",
+        "name": "Card",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Card Image"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Card Title",
+            "default": "Card Title"
+          },
+          {
+            "type": "number",
+            "id": "link",
+            "label": "Card Link"
+          },
+          {
+            "type": "header",
+            "content": "Styles Mobile"
+          },
+          {
+            "type": "color",
+            "id": "overlay_color",
+            "label": "Overlay Color"
+          },
+          {
+            "type": "range",
+            "id": "overlay_opacity",
+            "label": "Overlay Opacity",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.1
+          }
+          
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero Medik Cards",
+        "blocks": [
+          {
+            "type": "card",
+            "settings": {
+              "title": "skin care by concern",
+              
+            }
+          },
+          {
+            "type": "card",
+            "settings": {
+              "title": "ingredients",
+             
+            }
+          },
+          {
+            "type": "card",
+            "settings": {
+              "title": "the science",
+ 
+             
+            }
+          },
+          {
+            "type": "card",
+            "settings": {
+              "title": "layering skincare",
+
+             
+            }
+          },
+          {
+            "type": "card",
+            "settings": {
+              "title": "testimonials",
+             
+            }
+          },
+          {
+            "type": "card",
+            "settings": {
+              "title": "ask us anything",
+
+             
+            }
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}

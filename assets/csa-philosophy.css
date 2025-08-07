@@ -1,0 +1,170 @@
+
+  .csa-philosophy {
+    padding: 30px 21px;
+  }
+
+  .csa-philosophy__content {
+    max-width: 1041px;
+    margin: 0 auto 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .csa-philosophy__title {
+    margin: 0px;
+    color: #000;
+    font-family: "Acta Display";
+    font-size: 38px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 12px;
+
+  }
+
+  .csa-philosophy__description {
+    margin-bottom: 0px;
+    color: #000;
+    font-family: "Ridley Grotesk";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .csa-philosophy__button {
+    display: inline-flex;
+    height: 46px;
+    padding: 18px 15px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    border: 1px solid #000;
+    background: #FFF;
+    color: #000;
+    align-self: flex-start;
+    transition: 0.3s ease;
+    
+  }
+
+  .csa-philosophy__button:hover {
+    transform: scale(1.04);
+    
+  }
+
+  .csa-philosophy__button.mobile {
+    display: none;
+  }
+
+  .csa-philosophy__media {
+    max-width: 1041px;
+    margin: 0 auto;
+  }
+
+  .csa-philosophy__media-image {
+    width: 100%;
+  }
+
+  .csa-philosophy__image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .csa-philosophy__video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+    background: #000;
+  }
+
+  .csa-philosophy__video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .csa-philosophy-video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    max-height: 586px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .csa-philosophy-video-placeholder img {
+    width: 100%;
+    height: 100%;
+    z-index:1;
+    position: relative;
+    height: 100%;
+  }
+
+  .csa-philosophy-video-placeholder svg {
+    position: absolute;
+    z-index: 3;
+    transition: transform 0.3s ease;
+  }
+
+  .csa-philosophy-video-placeholder:hover svg {
+    transform: scale(1.1);
+  }
+
+  .csa-philosophy__embed-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+  }
+
+  .csa-philosophy__embed-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    .csa-philosophy {
+      padding: 25px 21px;
+    }
+
+    .csa-philosophy__content {
+      margin-bottom: 20px;
+    }
+
+    .csa-philosophy__title {
+      font-size: 24px;
+      line-height: normal;
+      margin-bottom: 10px;
+    }
+
+    .csa-philosophy__description {
+      font-size: 12px;
+      line-height: normal;
+    }
+
+    .csa-philosophy__button {
+      display: none;
+    }
+
+    .csa-philosophy__button.mobile {
+      display: inline-flex;
+      width: max-content;
+      margin-top: 20px
+    }
+  }

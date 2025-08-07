@@ -1,0 +1,321 @@
+{
+  "sections": {
+    "main": {
+      "type": "hero-medik",
+      "blocks": {
+        "card_KtLArx": {
+          "type": "card",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_54.png",
+            "title": "skin care by concern",
+            "link": 2,
+            "overlay_color": "",
+            "overlay_opacity": 0.5
+          }
+        },
+        "card_BzVbkM": {
+          "type": "card",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_56.png",
+            "title": "ingredients",
+            "link": 3,
+            "overlay_color": "",
+            "overlay_opacity": 0.5
+          }
+        },
+        "card_JRrR33": {
+          "type": "card",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_55.png",
+            "title": "the science",
+            "link": 4,
+            "overlay_color": "",
+            "overlay_opacity": 0.5
+          }
+        },
+        "card_jUCbme": {
+          "type": "card",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_60.png",
+            "title": "layering skincare",
+            "link": 6,
+            "overlay_color": "",
+            "overlay_opacity": 0.5
+          }
+        },
+        "card_Bwnt6P": {
+          "type": "card",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Frame_61.png",
+            "title": "testimonials",
+            "link": 8,
+            "overlay_color": "",
+            "overlay_opacity": 0.5
+          }
+        },
+        "card_zFxLzP": {
+          "type": "card",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image8.png",
+            "title": "ask us anything",
+            "link": 7,
+            "overlay_color": "",
+            "overlay_opacity": 0.5
+          }
+        }
+      },
+      "block_order": [
+        "card_KtLArx",
+        "card_BzVbkM",
+        "card_JRrR33",
+        "card_jUCbme",
+        "card_Bwnt6P",
+        "card_zFxLzP"
+      ],
+      "settings": {
+        "background_image": "shopify:\/\/shop_images\/Rectangle_56.png",
+        "title": "The Lab Digest",
+        "subheading": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.<\/p>"
+      }
+    },
+    "slider-component": {
+      "type": "slider-component",
+      "blocks": {
+        "concern_card_kGTKzV": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_82.png",
+            "concern_title": "fine lines & wrinkles"
+          }
+        },
+        "concern_card_CnD7bK": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_83.png",
+            "concern_title": "dry & dehydrated skin"
+          }
+        },
+        "concern_card_8QMmhd": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_84.png",
+            "concern_title": "dull skin"
+          }
+        },
+        "concern_card_HT9UbG": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_85.png",
+            "concern_title": "congested & oily skin"
+          }
+        },
+        "concern_card_CfdJeT": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_81.png",
+            "concern_title": "sensitive skin"
+          }
+        },
+        "concern_card_89WyKF": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_82.png",
+            "concern_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "concern_card_kGTKzV",
+        "concern_card_CnD7bK",
+        "concern_card_8QMmhd",
+        "concern_card_HT9UbG",
+        "concern_card_CfdJeT",
+        "concern_card_89WyKF"
+      ],
+      "settings": {
+        "title": "Skincare Concerns",
+        "link": "#",
+        "link_text": "See All Concerns",
+        "text_color": "#000000",
+        "button_color": "#ffffff"
+      }
+    },
+    "slider_component_BWdfkc": {
+      "type": "slider-component",
+      "blocks": {
+        "concern_card_e8w8ED": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_82_707318ed-6bce-40cf-937c-a0d439e6055a.png",
+            "concern_title": "peptide complex"
+          }
+        },
+        "concern_card_Jnihyh": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_85_759c1b0a-084f-45ed-8506-26cf8e327fe9.png",
+            "concern_title": "retinal"
+          }
+        },
+        "concern_card_AdFUhc": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_83_7078cdc4-6b01-49a4-a3d4-c9026ca7539f.png",
+            "concern_title": "niacinamide"
+          }
+        },
+        "concern_card_6Fj8EQ": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_84_93c4a257-6828-41af-b642-d46b265dcf41.png",
+            "concern_title": "Gluconolactone - AHA"
+          }
+        },
+        "concern_card_4yNYgP": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_81_2a6f8801-ed67-4444-a89f-fc533c0f3ab6.png",
+            "concern_title": "ceramide complex"
+          }
+        },
+        "concern_card_YWVKML": {
+          "type": "concern_card",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Frame_80.png",
+            "concern_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "concern_card_e8w8ED",
+        "concern_card_Jnihyh",
+        "concern_card_AdFUhc",
+        "concern_card_6Fj8EQ",
+        "concern_card_4yNYgP",
+        "concern_card_YWVKML"
+      ],
+      "settings": {
+        "title": "Ingredient Deep Dive",
+        "link": "#",
+        "link_text": "INGREDIENT GLOSSARY",
+        "text_color": "#000000",
+        "button_color": "#ffffff"
+      }
+    },
+    "from-the-lab": {
+      "type": "from-the-lab",
+      "settings": {
+        "title": "From The Lab",
+        "description": "Not sure where to start? Take a quiz"
+      }
+    },
+    "csa-philosophy": {
+      "type": "csa-philosophy",
+      "settings": {
+        "title": "CSA Philosophy",
+        "description": "<p>Discover the Transformative Results of the CSA PhilosophyⓇ<\/p>",
+        "button_text": "EXPLORE INGREDIENTS",
+        "button_link": "#",
+        "text_color_btn": "#000000",
+        "button_color": "#ffffff",
+        "image": "shopify:\/\/shop_images\/image.png",
+        "media_type": "vimeo",
+        "video_url": "https:\/\/vimeo.com\/235215203",
+        "embed_code": "",
+        "image_placeholder": "shopify:\/\/shop_images\/image.png"
+      }
+    },
+    "retinol-guide": {
+      "type": "retinol-guide",
+      "settings": {}
+    },
+    "get-expert-guidance": {
+      "type": "get-expert-guidance",
+      "settings": {
+        "background_color": "#f7f7f7",
+        "media_type": "image",
+        "image": "shopify:\/\/shop_images\/Frame_62.png",
+        "video_url": "",
+        "title": "Get Expert Guidance",
+        "description": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.<\/p><ul><li>Lorem ipsum dolor sit amet<\/li><li>Lorem ipsum dolor sit amet<\/li><li>Lorem ipsum dolor sit amet<\/li><li>Lorem ipsum dolor sit amet<\/li><li>Lorem ipsum dolor sit amet<\/li><\/ul>",
+        "button_text": "CHAT TO AN EXPERT",
+        "button_link": "#",
+        "button_color": "#000000",
+        "button_background_color": "#ffffff"
+      }
+    },
+    "customer-testimonials": {
+      "type": "customer-testimonials",
+      "blocks": {
+        "testimonial_cERTwq": {
+          "type": "testimonial",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Rectangle_71.png"
+          }
+        },
+        "testimonial_JMX9jn": {
+          "type": "testimonial",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Rectangle_71.png"
+          }
+        },
+        "testimonial_rDEwhA": {
+          "type": "testimonial",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Rectangle_71.png"
+          }
+        },
+        "testimonial_xnK6wG": {
+          "type": "testimonial",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Rectangle_71.png"
+          }
+        },
+        "testimonial_x7GLba": {
+          "type": "testimonial",
+          "settings": {
+            "product": "selling-plans-ski-wax",
+            "custom_image": "shopify:\/\/shop_images\/Rectangle_71.png"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_cERTwq",
+        "testimonial_JMX9jn",
+        "testimonial_rDEwhA",
+        "testimonial_xnK6wG",
+        "testimonial_x7GLba"
+      ],
+      "settings": {
+        "background_color": "#ffffff",
+        "title": "Customer Testimonials"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slider-component",
+    "slider_component_BWdfkc",
+    "from-the-lab",
+    "csa-philosophy",
+    "retinol-guide",
+    "get-expert-guidance",
+    "customer-testimonials"
+  ]
+}

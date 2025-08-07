@@ -1,0 +1,116 @@
+{{ 'customer-testimonials.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js" defer></script>
+<script src="{{ 'customer-testimonials.js' | asset_url }}" defer></script>
+
+<div class="customer-testimonials" style="background-color: {{ section.settings.background_color }}">
+  {% if section.settings.title != blank %}
+    <h2 class="customer-testimonials__title">{{ section.settings.title }}</h2>
+  {% endif %}
+
+  <div class="customer-testimonials__slider" data-testimonials-slider>
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.product | product_url }}" class="customer-testimonials__item swiper-slide" {{ block.shopify_attributes }}>
+          {% if block.settings.product != blank %}
+            {% assign product = all_products[block.settings.product] %}
+            <div class="customer-testimonials__item-image">
+              {% if block.settings.custom_image != blank %}
+                {{ block.settings.custom_image | image_url: width: 600 | image_tag:
+                  loading: 'lazy',
+                  width: 600,
+                  height: 600,
+                  sizes: '(min-width: 992px) 33vw, 100vw'
+                }}
+              {% else %}
+                {{ product.featured_image | image_url: width: 600 | image_tag:
+                  loading: 'lazy',
+                  width: 600,
+                  height: 600,
+                  sizes: '(min-width: 992px) 33vw, 100vw'
+                }}
+              {% endif %}
+            </div>
+            <div class="customer-testimonials__product-info">
+              <div class="customer-testimonials__product-image">
+                {{ product.featured_image | image_url: width: 120 | image_tag:
+                  loading: 'lazy',
+                  width: 120,
+                  height: 120
+                }}
+              </div>
+              <div class="customer-testimonials__product-info-text">
+                <h3 class="customer-testimonials__product-title">{{ product.title }}</h3>
+                <div class="customer-testimonials__product-price">{{ product.price | money }}</div>
+              </div>
+              <div class="customer-testimonials__product-bag">
+                {% render 'icon-bag' %}
+              </div>
+            </div>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</div>
+
+
+
+
+
+{% schema %}
+{
+  "name": "Customer Testimonials",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F7F7F7"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Customer Testimonials"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (Optional)",
+          "info": "If not set, will use product's featured image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
